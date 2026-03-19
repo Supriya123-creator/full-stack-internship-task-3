@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyPortfolio – About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0d; --surface: #161616; --accent: #e8c97e;
+      --accent2: #c97e8e; --text: #f0ede8; --muted: #888;
+      --border: rgba(255,255,255,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(13,13,13,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .page-hero {
+      padding: 10rem 4rem 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-tag {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900;
+    }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; padding: 5rem 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif; font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-text p span { color: var(--accent); font-weight: 500; }
+
+    .skills-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .skill-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 1rem 1.2rem;
+    }
+    .skill-name { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 4rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center; gap: 2rem;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900; color: var(--accent);
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+
+    footer { text-align: center; padding: 2rem 4rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+      .stats-row { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Portfolio.</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="submissions.html">Submissions</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-tag">✦ About Me</div>
+  <h1>Who I Am &amp;<br>What I Do.</h1>
+</section>
+
+<section class="about-grid">
+  <div class="about-text">
+    <h2>Building the Web,<br>One Line at a Time.</h2>
+    <p>I'm a <span>Full Stack Web Developer</span> passionate about creating seamless digital experiences. From pixel-perfect frontends to robust backends, I handle the full spectrum.</p>
+    <p>With a focus on clean code, performance, and user experience, I build products that are both beautiful and functional. Currently doing my internship at <span>Maincrafts Technology</span>.</p>
+    <p>When I'm not coding, I'm exploring new technologies, contributing to open source, and continuously sharpening my skills.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-name">HTML &amp; CSS</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">React.js</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Node.js</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">SQL / MongoDB</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Git &amp; GitHub</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-row">
+  <div>
+    <div class="stat-num">12+</div>
+    <div class="stat-label">Projects Completed</div>
+  </div>
+  <div>
+    <div class="stat-num">3</div>
+    <div class="stat-label">Months Experience</div>
+  </div>
+  <div>
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Dedication</div>
+  </div>
+</section>
+
+<footer>&copy; 2025 Portfolio. Built for Maincrafts Technology Internship – Task 3.</footer>
+
+</body>
+</html>

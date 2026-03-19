@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyPortfolio – Submissions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0d; --surface: #161616; --accent: #e8c97e;
+      --accent2: #c97e8e; --text: #f0ede8; --muted: #888;
+      --border: rgba(255,255,255,0.08);
+      --error: #ff6b6b; --success: #6bffb8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(13,13,13,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 10rem 4rem 4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .page-tag { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; }
+    .hero-right { display: flex; align-items: center; gap: 1rem; }
+    .count-badge {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.5rem 1.2rem;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .count-badge span { color: var(--accent); font-weight: 700; }
+
+    /* CONTROLS */
+    .controls {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 4rem; gap: 1rem; flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative; flex: 1; max-width: 320px;
+    }
+    .search-wrap input {
+      width: 100%; padding: 0.7rem 1rem 0.7rem 2.5rem;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%);
+      font-size: 0.9rem; color: var(--muted); pointer-events: none;
+    }
+    .clear-btn {
+      padding: 0.65rem 1.2rem;
+      background: rgba(255,107,107,0.1); color: var(--error);
+      border: 1px solid rgba(255,107,107,0.25); border-radius: 6px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .clear-btn:hover { background: rgba(255,107,107,0.2); }
+
+    /* SUBMISSIONS CONTAINER */
+    .submissions-section { padding: 2rem 4rem 5rem; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center; padding: 6rem 2rem;
+      display: none;
+    }
+    .empty-state.show { display: block; }
+    .empty-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .empty-state h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .empty-state p { color: var(--muted); margin-bottom: 2rem; }
+    .go-contact {
+      display: inline-block; padding: 0.85rem 2rem;
+      background: var(--accent); color: #0d0d0d;
+      border-radius: 4px; text-decoration: none;
+      font-weight: 600; font-size: 0.9rem; transition: all 0.25s;
+    }
+    .go-contact:hover { background: #f0d898; transform: translateY(-2px); }
+
+    /* Cards grid */
+    #submissionsList {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .submission-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.6rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+      animation: cardIn 0.4s ease forwards;
+      opacity: 0;
+    }
+    .submission-card:hover { border-color: rgba(232,201,126,0.4); transform: translateY(-3px); }
+    .submission-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .card-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .card-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem; color: #0d0d0d;
+      flex-shrink: 0;
+    }
+    .card-meta { text-align: right; }
+    .card-index {
+      font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
+    }
+    .card-date { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .card-name {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .card-email {
+      font-size: 0.82rem; color: var(--accent);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.3rem;
+    }
+    .card-divider { height: 1px; background: var(--border); margin-bottom: 1rem; }
+    .card-message-label {
+      font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .card-message {
+      font-size: 0.9rem; line-height: 1.7; color: #ccc;
+    }
+
+    .card-delete {
+      position: absolute; bottom: 1rem; right: 1rem;
+      background: transparent; border: none; color: var(--muted);
+      cursor: pointer; font-size: 0.8rem; padding: 0.3rem 0.6rem;
+      border-radius: 4px; transition: color 0.2s, background 0.2s;
+    }
+    .card-delete:hover { color: var(--error); background: rgba(255,107,107,0.1); }
+
+    /* No search results */
+    .no-results {
+      text-align: center; padding: 3rem; color: var(--muted);
+      font-size: 0.95rem; display: none; grid-column: 1/-1;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    footer { text-align: center; padding: 2rem 4rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .controls { padding: 1rem 1.5rem; }
+      .submissions-section { padding: 1.5rem 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Portfolio.</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="submissions.html" class="active">Submissions</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div>
+    <div class="page-tag">✦ LocalStorage Data</div>
+    <h1>All Submissions</h1>
+  </div>
+  <div class="hero-right">
+    <div class="count-badge">Total: <span id="totalCount">0</span></div>
+  </div>
+</section>
+
+<!-- CONTROLS: Search + Clear All -->
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search by name or email..." oninput="filterSubmissions()"/>
+  </div>
+  <button class="clear-btn" onclick="clearAll()">🗑 Clear All Submissions</button>
+</div>
+
+<!-- SUBMISSIONS LIST -->
+<section class="submissions-section">
+  <!-- Empty State -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">📭</div>
+    <h2>No Submissions Yet</h2>
+    <p>You haven't submitted any contact form messages.<br>Go ahead and send your first one!</p>
+    <a href="contact.html" class="go-contact">Go to Contact Form →</a>
+  </div>
+
+  <!-- Cards -->
+  <div id="submissionsList">
+    <div class="no-results" id="noResults">No results match your search.</div>
+  </div>
+</section>
+
+<footer>&copy; 2025 Portfolio. Built for Maincrafts Technology Internship – Task 3.</footer>
+
+<!-- ===== JAVASCRIPT: Read & Display LocalStorage Data ===== -->
+<script>
+  // Load submissions from localStorage
+  function getSubmissions() {
+    return JSON.parse(localStorage.getItem('contacts')) || [];
+  }
+
+  // Save submissions back
+  function saveSubmissions(submissions) {
+    localStorage.setItem('contacts', JSON.stringify(submissions));
+  }
+
+  // Render all cards
+  function renderSubmissions(list) {
+    const container = document.getElementById('submissionsList');
+    const noResults = document.getElementById('noResults');
+    const emptyState = document.getElementById('emptyState');
+    const totalCount = document.getElementById('totalCount');
+    const allSubmissions = getSubmissions();
+
+    totalCount.textContent = allSubmissions.length;
+
+    // Remove old cards (keep noResults div)
+    Array.from(container.querySelectorAll('.submission-card')).forEach(c => c.remove());
+
+    if (allSubmissions.length === 0) {
+      emptyState.classList.add('show');
+      noResults.style.display = 'none';
+      return;
+    }
+
+    emptyState.classList.remove('show');
+
+    if (list.length === 0) {
+      noResults.style.display = 'block';
+      return;
+    }
+
+    noResults.style.display = 'none';
+
+    list.forEach(function (s, i) {
+      // Find real index in original array for deletion
+      const realIndex = allSubmissions.findIndex(function(sub) {
+        return sub.name === s.name && sub.email === s.email && sub.date === s.date;
+      });
+
+      const initial = s.name.charAt(0).toUpperCase();
+      const card = document.createElement('div');
+      card.className = 'submission-card';
+      card.style.animationDelay = (i * 0.06) + 's';
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-avatar">${initial}</div>
+          <div class="card-meta">
+            <div class="card-index">Entry #${realIndex + 1}</div>
+            <div class="card-date">📅 ${s.date || 'No date'}</div>
+          </div>
+        </div>
+        <div class="card-name">${escapeHtml(s.name)}</div>
+        <div class="card-email">✉ ${escapeHtml(s.email)}</div>
+        <div class="card-divider"></div>
+        <div class="card-message-label">Message</div>
+        <div class="card-message">${escapeHtml(s.message)}</div>
+        <button class="card-delete" onclick="deleteEntry(${realIndex})">✕ Delete</button>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // Filter by search input
+  function filterSubmissions() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const all = getSubmissions();
+    const filtered = query
+      ? all.filter(s => s.name.toLowerCase().includes(query) || s.email.toLowerCase().includes(query))
+      : all;
+    renderSubmissions(filtered);
+  }
+
+  // Delete a single entry
+  function deleteEntry(index) {
+    const submissions = getSubmissions();
+    if (!confirm('Delete this submission?')) return;
+    submissions.splice(index, 1);
+    saveSubmissions(submissions);
+    filterSubmissions();
+  }
+
+  // Clear all submissions
+  function clearAll() {
+    const submissions = getSubmissions();
+    if (submissions.length === 0) { alert('No submissions to clear!'); return; }
+    if (!confirm('Are you sure you want to delete ALL submissions? This cannot be undone.')) return;
+    localStorage.removeItem('contacts');
+    document.getElementById('searchInput').value = '';
+    filterSubmissions();
+  }
+
+  // Escape HTML to prevent XSS
+  function escapeHtml(text) {
+    const map = { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' };
+    return String(text).replace(/[&<>"']/g, m => map[m]);
+  }
+
+  // Initial render on page load
+  filterSubmissions();
+</script>
+
+</body>
+</html>
